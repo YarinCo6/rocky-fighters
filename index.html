@@ -1525,6 +1525,118 @@
         }
         .coach-note-del:hover { color: var(--accent); opacity: 1; }
 
+        /* ===== One-time coach intro popup ===== */
+        .ci-modal { max-width: 460px; padding: 32px 28px 24px; text-align: center; max-height: 92vh; overflow-y: auto; }
+        .ci-modal h2 { margin-bottom: 8px; }
+        .ci-badge {
+            width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 18px; background: var(--accent-grad);
+            color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+        .ci-lead { color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+        .ci-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .ci-item {
+            display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: start; cursor: pointer;
+            background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+            font-family: 'Heebo', sans-serif; color: var(--text-primary); line-height: 1.4;
+        }
+        .ci-item:hover { border-color: var(--accent); }
+        .ci-item > i { color: var(--accent); font-size: 1.15rem; margin-top: 3px; width: 22px; text-align: center; }
+        .ci-item strong { color: var(--white); }
+        .ci-item small { color: var(--text-secondary); font-size: 0.88rem; }
+        .ci-item.ci-new { border-color: var(--accent); background: var(--accent-tint); }
+        .ci-tag {
+            font-style: normal; font-size: 0.72rem; font-weight: 800; background: var(--accent-fill); color: var(--on-accent);
+            border-radius: 10px; padding: 1px 8px; margin-inline-start: 6px; vertical-align: middle;
+        }
+        .ci-later {
+            display: block; margin: 10px auto 0; background: none; border: none; color: var(--text-secondary);
+            font-family: 'Heebo', sans-serif; font-size: 0.95rem; cursor: pointer; padding: 6px 12px;
+        }
+        .ci-later:hover { color: var(--accent); }
+
+        /* ===== Competition calendar (coach/admin) ===== */
+        .cc-summary { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .cc-summary .cc-pill {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 6px 14px; font-size: 0.92rem; color: var(--text-secondary);
+        }
+        .cc-summary .cc-pill strong { color: var(--white); }
+        .cc-wrap {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 16px; box-shadow: var(--shadow-card); margin-bottom: 22px;
+        }
+        .cc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .cc-month { flex: 1; text-align: center; font-weight: 800; font-size: 1.15rem; color: var(--white); }
+        .cc-nav, .cc-today {
+            background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border);
+            border-radius: 10px; height: 36px; min-width: 36px; padding: 0 12px; cursor: pointer;
+            font-family: 'Heebo', sans-serif; font-size: 0.92rem;
+        }
+        .cc-nav:hover, .cc-today:hover { border-color: var(--accent); color: var(--accent); }
+        [dir="ltr"] .cc-nav i { transform: scaleX(-1); }
+        .cc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+        .cc-dow { text-align: center; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); padding: 4px 0 6px; }
+        .cc-day {
+            min-height: 92px; background: var(--bg-primary); border: 1px solid var(--border-light);
+            border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+            cursor: default; text-align: start; font-family: 'Heebo', sans-serif; color: var(--text-primary); min-width: 0;
+        }
+        .cc-day.other { opacity: 0.38; }
+        .cc-day.has { cursor: pointer; }
+        .cc-day.has:hover { border-color: var(--accent); }
+        .cc-day.today .cc-num { background: var(--accent-fill); color: var(--on-accent); }
+        .cc-day.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+        .cc-num {
+            font-size: 0.82rem; font-weight: 700; width: 24px; height: 24px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center; color: var(--text-secondary);
+        }
+        .cc-chip {
+            display: block; background: var(--accent-tint); color: var(--accent); border-radius: 6px;
+            padding: 2px 6px; font-size: 0.75rem; font-weight: 700; line-height: 1.35;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .cc-chip.past { background: var(--bg-card-hover); color: var(--text-secondary); }
+        .cc-more { font-size: 0.72rem; color: var(--text-secondary); padding: 0 4px; }
+        .cc-dots { display: none; gap: 3px; flex-wrap: wrap; justify-content: center; }
+        .cc-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+        .cc-dots span.past { background: var(--text-secondary); opacity: 0.5; }
+        .cc-list-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .cc-list-head h4 { color: var(--white); margin: 0; }
+        .cc-event {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow-card);
+        }
+        .cc-event.past { opacity: 0.7; }
+        .cc-event-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+        .cc-date-badge {
+            flex: 0 0 auto; width: 54px; text-align: center; background: var(--accent-fill); color: var(--on-accent);
+            border-radius: 12px; padding: 6px 0; line-height: 1.1;
+        }
+        .cc-event.past .cc-date-badge { background: var(--text-secondary); }
+        .cc-date-badge .d { font-size: 1.35rem; font-weight: 800; }
+        .cc-date-badge .m { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+        .cc-event-name { font-weight: 800; color: var(--white); font-size: 1.05rem; overflow-wrap: anywhere; }
+        .cc-event-meta { color: var(--text-secondary); font-size: 0.9rem; margin-top: 2px; }
+        .cc-athletes { display: flex; flex-direction: column; gap: 6px; }
+        .cc-athlete {
+            display: flex; align-items: center; gap: 10px; width: 100%; background: var(--bg-primary);
+            border: 1px solid var(--border-light); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+            font-family: 'Heebo', sans-serif; font-size: 0.95rem; color: var(--text-primary); text-align: start;
+        }
+        .cc-athlete:hover { border-color: var(--accent); }
+        .cc-athlete .nm { font-weight: 700; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .cc-athlete .wt { color: var(--text-secondary); font-size: 0.88rem; white-space: nowrap; }
+        .cc-athlete .rs { color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+        @media (max-width: 640px) {
+            .cc-wrap { padding: 10px; }
+            .cc-grid { gap: 3px; }
+            .cc-day { min-height: 52px; padding: 4px 2px; align-items: center; }
+            .cc-chip, .cc-more { display: none; }
+            .cc-dots { display: flex; }
+            .cc-today { padding: 0 8px; }
+        }
+
         /* ===== Coach inbox (notifications) ===== */
         .notif-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
         .notif-toolbar .btn-sm {
@@ -2160,6 +2272,7 @@
                 <button onclick="switchPanel('training', this)"><i class="fas fa-clipboard-check"></i> <span class="sidebar-label" data-i18n="nav_training">איך היה לי האימון</span></button>
                 <button onclick="switchPanel('feedback', this)"><i class="fas fa-comments"></i> <span class="sidebar-label">משוב מאמן</span> <span id="feedbackBadge" class="fb-badge" style="display:none;">0</span></button>
                 <button onclick="switchPanel('competitions', this)"><i class="fas fa-medal"></i> <span class="sidebar-label">תחרויות</span></button>
+                <button id="compCalPanelBtn" onclick="switchPanel('compcal', this)" style="display:none;"><i class="fas fa-calendar-days"></i> <span class="sidebar-label">לוח תחרויות</span></button>
                 <button id="coachPanelBtn" onclick="switchPanel('coach', this)" style="display:none;"><i class="fas fa-users-cog"></i> <span class="sidebar-label">ניהול מתחרים</span></button>
                 <button id="notifPanelBtn" onclick="switchPanel('notifications', this)" style="display:none;"><i class="fas fa-bell"></i> <span class="sidebar-label">התראות</span> <span id="coachNotifBadge" class="fb-badge" style="display:none;">0</span></button>
             </div>
@@ -2537,6 +2650,23 @@
                 <div id="coachNotifList"></div>
             </div>
 
+            <!-- Competition calendar (coach/admin) -->
+            <div class="dash-panel" id="panel-compcal">
+                <h3 style="margin-bottom: 8px; color: var(--white);"><i class="fas fa-calendar-days" style="color: var(--accent);"></i> <span data-i18n="cc_title">לוח תחרויות</span></h3>
+                <p style="color:var(--text-secondary); margin-bottom:18px;" data-i18n="cc_desc">כל ההרשמות של המתחרים לתחרויות, לפי תאריך. לחץ על יום כדי לראות מי רשום, ועל שם מתחרה כדי לפתוח את הכרטיס שלו.</p>
+                <div id="compCalSummary" class="cc-summary"></div>
+                <div class="cc-wrap">
+                    <div class="cc-head">
+                        <button class="cc-nav" type="button" onclick="compCalShift(-1)" aria-label="prev"><i class="fas fa-chevron-right"></i></button>
+                        <div class="cc-month" id="compCalMonth"></div>
+                        <button class="cc-nav" type="button" onclick="compCalShift(1)" aria-label="next"><i class="fas fa-chevron-left"></i></button>
+                        <button class="cc-today" type="button" onclick="compCalToday()" data-i18n="cc_today">היום</button>
+                    </div>
+                    <div class="cc-grid" id="compCalGrid"></div>
+                </div>
+                <div id="compCalList" class="cc-list"></div>
+            </div>
+
             <!-- Coach Panel -->
             <div class="dash-panel" id="panel-coach">
                 <h3 style="margin-bottom: 20px; color: var(--white);"><i class="fas fa-users-cog" style="color: var(--accent);"></i> ניהול מתחרים</h3>
@@ -2642,6 +2772,31 @@
             <p style="text-align:center; margin-top:12px; color:var(--text-secondary); font-size:0.95rem;">
                 <span id="verifyResendPre">לא קיבלת מייל?</span> <a href="#" onclick="event.preventDefault(); resendVerification();" style="color:var(--accent);" id="verifyResendLink">שלח שוב</a>
             </p>
+        </div>
+    </div>
+
+    <!-- One-time intro for coaches/admin: where everything is -->
+    <div class="modal-overlay" id="coachIntroModal" role="dialog" aria-modal="true" aria-labelledby="ciTitle">
+        <div class="modal ci-modal">
+            <div class="ci-badge"><i class="fas fa-calendar-days"></i></div>
+            <h2 id="ciTitle" data-i18n="ci_title">ברוך הבא, מאמן!</h2>
+            <p class="ci-lead" data-i18n="ci_lead">כל מה שצריך נמצא בתפריט הצד (בטלפון: כפתור ☰ למעלה):</p>
+            <div class="ci-items">
+                <button type="button" class="ci-item ci-new" onclick="closeCoachIntro('compcal')">
+                    <i class="fas fa-calendar-days"></i>
+                    <span><strong data-i18n="cc_title">לוח תחרויות</strong> <em class="ci-tag" data-i18n="ci_new">חדש</em><br><small data-i18n="ci_cal_desc">כל ההרשמות של המתחרים לתחרויות בלוח שנה – מי רשום, לאיזו תחרות ומתי.</small></span>
+                </button>
+                <button type="button" class="ci-item" onclick="closeCoachIntro('coach')">
+                    <i class="fas fa-users-cog"></i>
+                    <span><strong id="ciManageLabel" data-i18n="dash_manage">ניהול מתחרים</strong><br><small data-i18n="ci_manage_desc">כרטיס מלא לכל מתחרה, משוב, לוח אימונים וייצוא PDF.</small></span>
+                </button>
+                <button type="button" class="ci-item" onclick="closeCoachIntro('notifications')">
+                    <i class="fas fa-bell"></i>
+                    <span><strong data-i18n="nav_notifications">התראות</strong><br><small data-i18n="ci_notif_desc">הרשמות חדשות לתחרויות, עדכוני פרטים והעלאות.</small></span>
+                </button>
+            </div>
+            <button type="button" class="form-submit" onclick="closeCoachIntro('compcal')"><i class="fas fa-calendar-days"></i> <span data-i18n="ci_go">פתח את לוח התחרויות</span></button>
+            <button type="button" class="ci-later" onclick="closeCoachIntro()" data-i18n="ci_later">הבנתי, תודה</button>
         </div>
     </div>
 
@@ -3283,10 +3438,13 @@
                     ? `<i class="fas fa-crown"></i> <span class="sidebar-label">${T('dash_manage_admin')}</span>`
                     : `<i class="fas fa-users-cog"></i> <span class="sidebar-label">${T('dash_manage')}</span>`;
                 document.getElementById('notifPanelBtn').style.display = '';
+                document.getElementById('compCalPanelBtn').style.display = '';
                 loadCompetitors();
+                maybeShowCoachIntro();
             } else {
                 document.getElementById('coachPanelBtn').style.display = 'none';
                 document.getElementById('notifPanelBtn').style.display = 'none';
+                document.getElementById('compCalPanelBtn').style.display = 'none';
             }
 
             toggleEditProfile(false);
@@ -3383,6 +3541,7 @@
             if (window.innerWidth <= 768) closeSidebar();
             if (panel === 'overview') renderHome();
             if (panel === 'coach' && (isCoach || isAdmin)) loadCompetitors();
+            if (panel === 'compcal' && (isCoach || isAdmin)) loadCompCalendar();
             if (panel === 'schedule') renderSchedule();
             if (panel === 'strength') renderStrength();
             if (panel === 'competitions') renderCompetitions();
@@ -3478,6 +3637,10 @@
                 cards.push(`<div class="home-card" onclick="switchPanel('coach')">
                     <div class="home-card-head"><i class="fas fa-users-cog"></i> ${isAdmin ? T('dash_manage_admin') : T('dash_manage')}</div>
                     <div class="home-card-body">${T('home_manage_hint')}</div>
+                </div>`);
+                cards.push(`<div class="home-card" onclick="switchPanel('compcal')">
+                    <div class="home-card-head"><i class="fas fa-calendar-days"></i> ${T('cc_title')}</div>
+                    <div class="home-card-body">${T('cc_home_hint')}</div>
                 </div>`);
             }
 
@@ -4297,6 +4460,7 @@
                 case 'panel-training': renderTrainingLog(); break;
                 case 'panel-feedback': renderFeedback(); break;
                 case 'panel-notifications': renderCoachInbox(); break;
+                case 'panel-compcal': renderCompCalendar(); break;
             }
         }
 
@@ -4519,6 +4683,187 @@
 
             list.innerHTML = '';
             list.appendChild(frag);
+        }
+
+        // ===== ONE-TIME COACH INTRO =====
+        // Shown once per staff account on each device (Firestore rules only allow a fixed
+        // set of user-doc fields, so the "seen" flag lives in localStorage).
+        const COACH_INTRO_KEY = 'rocky_coach_intro_v1_';
+        function maybeShowCoachIntro() {
+            if (!(isCoach || isAdmin) || !currentUser) return;
+            const key = COACH_INTRO_KEY + currentUser.uid;
+            try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) { return; }
+            setTimeout(() => {
+                if (!document.getElementById('dashboard').classList.contains('active')) return;
+                const lbl = document.getElementById('ciManageLabel');
+                if (lbl) lbl.textContent = isAdmin ? T('dash_manage_admin') : T('dash_manage');
+                openModal('coachIntroModal');
+            }, 700);
+        }
+        function closeCoachIntro(panel) {
+            closeModal('coachIntroModal');
+            if (panel) switchPanel(panel);
+        }
+
+        // ===== COACH/ADMIN: COMPETITION CALENDAR =====
+        // Every competitor's self-registration (users/{uid}.competitions) on one month grid,
+        // grouped by competition (same name + same date) so a coach sees who goes where.
+        let compCalEvents = [];          // [{key, name, iso, location, athletes:[{uid,name,weight,result,done}]}]
+        let compCalCursor = null;        // Date at the 1st of the shown month
+        let compCalSel = null;           // selected ISO day or null
+        let compCalLoaded = false;
+        const ccPad = n => String(n).padStart(2, '0');
+        const ccIso = d => `${d.getFullYear()}-${ccPad(d.getMonth() + 1)}-${ccPad(d.getDate())}`;
+        function ccParseDate(s) {
+            s = String(s || '').trim();
+            let m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+            if (m) return `${m[3]}-${ccPad(m[2])}-${ccPad(m[1])}`;
+            m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (m) return `${m[1]}-${ccPad(m[2])}-${ccPad(m[3])}`;
+            return null;
+        }
+        const ccDateOf = iso => { const [y, mo, d] = iso.split('-').map(Number); return new Date(y, mo - 1, d); };
+
+        async function loadCompCalendar() {
+            if (!isCoach && !isAdmin) return;
+            if (!compCalCursor) { const n = new Date(); compCalCursor = new Date(n.getFullYear(), n.getMonth(), 1); }
+            const grid = document.getElementById('compCalGrid');
+            if (!compCalLoaded && grid) grid.innerHTML = `<p style="grid-column:1/-1; color:var(--text-secondary);"><span class="loading-spinner"></span> ${T('cc_loading')}</p>`;
+            let snapshot;
+            try {
+                const query = isAdmin ? db.collection('users') : db.collection('users').where('role', '==', 'competitor');
+                snapshot = await Promise.race([
+                    query.get(),
+                    new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 15000)),
+                ]);
+            } catch (e) {
+                // A failed refresh keeps the calendar already on screen.
+                if (compCalLoaded) showToast(`${T('cc_load_err')} ${e.message}`, 'error');
+                else if (grid) grid.innerHTML = `<p style="grid-column:1/-1; color:var(--accent);">${T('cc_load_err')} ${sanitize(e.message)}</p>`;
+                return;
+            }
+            const users = [];
+            snapshot.forEach(doc => users.push({ id: doc.id, ...doc.data() }));
+            compCalSetData(users);
+        }
+        function compCalSetData(users) {
+            const map = new Map();
+            users.forEach(u => (Array.isArray(u.competitions) ? u.competitions : []).forEach(c => {
+                const iso = ccParseDate(c.date);
+                if (!iso || !c.name) return;
+                const name = String(c.name).trim();
+                const key = name.toLowerCase().replace(/\s+/g, ' ') + '|' + iso;
+                if (!map.has(key)) map.set(key, { key, name, iso, locations: new Set(), athletes: [] });
+                const ev = map.get(key);
+                if (c.location && c.location !== '--') ev.locations.add(String(c.location).trim());
+                ev.athletes.push({ uid: u.id, name: displayName(u) || u.email || '?', weight: c.weight || '', result: c.result || '', done: c.status === 'done' });
+            }));
+            compCalEvents = [...map.values()].map(ev => ({ ...ev, location: [...ev.locations].join(' / ') }))
+                .sort((a, b) => a.iso.localeCompare(b.iso) || a.name.localeCompare(b.name));
+            compCalEvents.forEach(ev => ev.athletes.sort((a, b) => String(a.name).localeCompare(String(b.name), langLocale())));
+            compCalLoaded = true;
+            renderCompCalendar();
+        }
+        function compCalShift(delta) {
+            if (!compCalCursor) return;
+            compCalCursor = new Date(compCalCursor.getFullYear(), compCalCursor.getMonth() + delta, 1);
+            compCalSel = null;
+            renderCompCalendar();
+        }
+        function compCalToday() {
+            const n = new Date(); compCalCursor = new Date(n.getFullYear(), n.getMonth(), 1);
+            compCalSel = null; renderCompCalendar();
+        }
+        function compCalPick(iso) {
+            compCalSel = compCalSel === iso ? null : iso;
+            renderCompCalendar();
+            if (compCalSel) { const l = document.getElementById('compCalList'); if (l) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+        function ccEventHtml(ev, todayIso) {
+            const dt = ccDateOf(ev.iso);
+            const past = ev.iso < todayIso;
+            const mon = dt.toLocaleDateString(langLocale(), { month: 'short' });
+            const full = dt.toLocaleDateString(langLocale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            return `<div class="cc-event${past ? ' past' : ''}">
+                <div class="cc-event-top">
+                    <div class="cc-date-badge"><div class="d">${dt.getDate()}</div><div class="m">${sanitize(mon)}</div></div>
+                    <div style="min-width:0;">
+                        <div class="cc-event-name">${sanitize(ev.name)}</div>
+                        <div class="cc-event-meta">${sanitize(full)}${ev.location ? ` · <i class="fas fa-location-dot"></i> ${sanitize(ev.location)}` : ''}</div>
+                        <div class="cc-event-meta"><i class="fas fa-users"></i> ${ev.athletes.length} ${T(ev.athletes.length === 1 ? 'cc_athlete_one' : 'cc_athletes')}</div>
+                    </div>
+                </div>
+                <div class="cc-athletes">${ev.athletes.map(a => `<button type="button" class="cc-athlete" onclick="showCompetitorDetail(${jsArg(a.uid)})">
+                    <i class="fas fa-user" style="color:var(--accent);"></i>
+                    <span class="nm">${sanitize(a.name)}</span>
+                    ${a.result ? `<span class="rs">${sanitize(a.result)}</span>` : ''}
+                    ${a.weight ? `<span class="wt">${sanitize(a.weight)}</span>` : ''}
+                </button>`).join('')}</div>
+            </div>`;
+        }
+        function renderCompCalendar() {
+            const grid = document.getElementById('compCalGrid');
+            if (!grid || !compCalCursor || !compCalLoaded) return;
+            const loc = langLocale();
+            const todayIso = ccIso(new Date());
+            const y = compCalCursor.getFullYear(), mo = compCalCursor.getMonth();
+            document.getElementById('compCalMonth').textContent = compCalCursor.toLocaleDateString(loc, { month: 'long', year: 'numeric' });
+
+            const byDay = {};
+            compCalEvents.forEach(ev => { (byDay[ev.iso] = byDay[ev.iso] || []).push(ev); });
+
+            // Week starts Sunday in Hebrew, Monday in English/German.
+            const weekStart = currentLang === 'he' ? 0 : 1;
+            const dows = [];
+            for (let i = 0; i < 7; i++) {
+                const d = new Date(2024, 0, 7 + ((weekStart + i) % 7)); // 7 Jan 2024 = Sunday
+                dows.push(`<div class="cc-dow">${sanitize(d.toLocaleDateString(loc, { weekday: 'short' }))}</div>`);
+            }
+            const first = new Date(y, mo, 1);
+            const lead = (first.getDay() - weekStart + 7) % 7;
+            const daysInMonth = new Date(y, mo + 1, 0).getDate();
+            const cellCount = Math.ceil((lead + daysInMonth) / 7) * 7;
+            const cells = [];
+            for (let i = 0; i < cellCount; i++) {
+                const d = new Date(y, mo, 1 - lead + i);
+                const iso = ccIso(d);
+                const evs = byDay[iso] || [];
+                const cls = ['cc-day'];
+                if (d.getMonth() !== mo) cls.push('other');
+                if (evs.length) cls.push('has');
+                if (iso === todayIso) cls.push('today');
+                if (iso === compCalSel) cls.push('sel');
+                const past = iso < todayIso;
+                const chips = evs.slice(0, 2).map(ev => `<span class="cc-chip${past ? ' past' : ''}" dir="auto" title="${escAttr(ev.name)} · ${ev.athletes.length}"><b>${ev.athletes.length}</b> ${sanitize(ev.name)}</span>`).join('');
+                const more = evs.length > 2 ? `<span class="cc-more">+${evs.length - 2}</span>` : '';
+                const dots = evs.length ? `<span class="cc-dots">${evs.slice(0, 3).map(() => `<span class="${past ? 'past' : ''}"></span>`).join('')}</span>` : '';
+                cells.push(evs.length
+                    ? `<button type="button" class="${cls.join(' ')}" onclick="compCalPick('${iso}')"><span class="cc-num">${d.getDate()}</span>${chips}${more}${dots}</button>`
+                    : `<div class="${cls.join(' ')}"><span class="cc-num">${d.getDate()}</span></div>`);
+            }
+            grid.innerHTML = dows.join('') + cells.join('');
+
+            const upcoming = compCalEvents.filter(ev => ev.iso >= todayIso);
+            const regs = upcoming.reduce((n, ev) => n + ev.athletes.length, 0);
+            const people = new Set(); upcoming.forEach(ev => ev.athletes.forEach(a => people.add(a.uid)));
+            const sum = document.getElementById('compCalSummary');
+            if (sum) sum.innerHTML = `
+                <span class="cc-pill"><strong>${upcoming.length}</strong> ${T('cc_sum_comps')}</span>
+                <span class="cc-pill"><strong>${regs}</strong> ${T('cc_sum_regs')}</span>
+                <span class="cc-pill"><strong>${people.size}</strong> ${T('cc_sum_people')}</span>`;
+
+            const list = document.getElementById('compCalList');
+            if (!list) return;
+            if (compCalSel) {
+                const evs = byDay[compCalSel] || [];
+                const label = ccDateOf(compCalSel).toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' });
+                list.innerHTML = `<div class="cc-list-head"><h4><i class="fas fa-calendar-day" style="color:var(--accent);"></i> ${sanitize(label)}</h4>
+                    <button class="cc-today" type="button" onclick="compCalPick(${jsArg(compCalSel)})">${T('cc_show_all')}</button></div>`
+                    + evs.map(ev => ccEventHtml(ev, todayIso)).join('');
+            } else {
+                list.innerHTML = `<div class="cc-list-head"><h4><i class="fas fa-star" style="color:var(--gold);"></i> ${T('dash_upcoming')}</h4></div>`
+                    + (upcoming.length ? upcoming.map(ev => ccEventHtml(ev, todayIso)).join('') : emptyState('fa-calendar-xmark', T('cc_empty'), T('cc_empty_hint')));
+            }
         }
 
         async function showCompetitorDetail(uid) {
@@ -5430,6 +5775,8 @@
                 del_confirm_msg: 'כל הנתונים שלך יימחקו לצמיתות: פרופיל, מסמכים, סרטונים, יומן אימונים, מטרות ומשובים. הפעולה אינה הפיכה.',
                 del_working: 'מוחק את החשבון...', del_done: 'החשבון נמחק. להתראות!', del_err: 'המחיקה נכשלה — פנה למנהל', del_popup_closed: 'חלון האימות נסגר לפני השלמה',
                 cn_err: 'הפעולה נכשלה, נסה שוב', cn_err_perm: 'אין הרשאה לקרוא התראות — יש לפרסם את חוקי Firestore המעודכנים', cn_err_load: 'טעינת ההתראות נכשלה — רענן את הדף',
+                ci_title: 'ברוך הבא, מאמן!', ci_lead: 'כל מה שצריך נמצא בתפריט הצד (בטלפון: כפתור ☰ למעלה):', ci_new: 'חדש', ci_cal_desc: 'כל ההרשמות של המתחרים לתחרויות בלוח שנה – מי רשום, לאיזו תחרות ומתי.', ci_manage_desc: 'כרטיס מלא לכל מתחרה, משוב, לוח אימונים וייצוא PDF.', ci_notif_desc: 'הרשמות חדשות לתחרויות, עדכוני פרטים והעלאות.', ci_go: 'פתח את לוח התחרויות', ci_later: 'הבנתי, תודה',
+                cc_title: 'לוח תחרויות', cc_desc: 'כל ההרשמות של המתחרים לתחרויות, לפי תאריך. לחץ על יום כדי לראות מי רשום, ועל שם מתחרה כדי לפתוח את הכרטיס שלו.', cc_today: 'היום', cc_loading: 'טוען הרשמות...', cc_load_err: 'שגיאה בטעינה:', cc_athletes: 'מתחרים רשומים', cc_athlete_one: 'מתחרה רשום', cc_sum_comps: 'תחרויות קרובות', cc_sum_regs: 'הרשמות', cc_sum_people: 'מתחרים', cc_show_all: 'הצג את כל הקרובות', cc_empty: 'אין תחרויות קרובות', cc_empty_hint: 'כשמתחרה יירשם לתחרות היא תופיע כאן ובלוח', cc_home_hint: 'מי רשום לאיזו תחרות, בלוח שנה חודשי',
                 cn_t_profile: 'עדכן פרטי פרופיל', cn_t_competition: 'נרשם לתחרות', cn_t_document: 'העלה מסמך', cn_t_video: 'העלה סרטון',
                 cn_f_nameHe: 'שם בעברית', cn_f_nameEn: 'שם באנגלית', cn_f_weight: 'משקל', cn_f_height: 'גובה', cn_f_category: 'קטגוריה', cn_f_gym: 'מכון',
                 // PDF export
@@ -5587,6 +5934,8 @@
                 del_confirm_msg: 'All your data will be permanently deleted: profile, documents, videos, training log, goals and feedback. This cannot be undone.',
                 del_working: 'Deleting account...', del_done: 'Account deleted. Goodbye!', del_err: 'Deletion failed — contact the admin', del_popup_closed: 'The verification window was closed',
                 cn_err: 'Action failed, please try again', cn_err_perm: 'No permission to read notifications — the updated Firestore rules must be published', cn_err_load: 'Failed to load notifications — refresh the page',
+                ci_title: 'Welcome, coach!', ci_lead: 'Everything is in the side menu (on a phone: the ☰ button at the top):', ci_new: 'New', ci_cal_desc: 'Every athlete competition sign-up on a calendar – who is registered, for which competition and when.', ci_manage_desc: 'A full card per athlete, feedback, training board and PDF export.', ci_notif_desc: 'New competition sign-ups, profile changes and uploads.', ci_go: 'Open the competition calendar', ci_later: 'Got it, thanks',
+                cc_title: 'Competition Calendar', cc_desc: 'Every athlete competition sign-up, by date. Tap a day to see who is registered, and an athlete to open their card.', cc_today: 'Today', cc_loading: 'Loading sign-ups...', cc_load_err: 'Loading failed:', cc_athletes: 'athletes registered', cc_athlete_one: 'athlete registered', cc_sum_comps: 'upcoming competitions', cc_sum_regs: 'sign-ups', cc_sum_people: 'athletes', cc_show_all: 'Show all upcoming', cc_empty: 'No upcoming competitions', cc_empty_hint: 'When an athlete registers for a competition it shows up here and on the calendar', cc_home_hint: 'Who is registered for which competition, on a monthly calendar',
                 cn_t_profile: 'updated profile details', cn_t_competition: 'registered for a competition', cn_t_document: 'uploaded a document', cn_t_video: 'uploaded a video',
                 cn_f_nameHe: 'Hebrew name', cn_f_nameEn: 'English name', cn_f_weight: 'weight', cn_f_height: 'height', cn_f_category: 'category', cn_f_gym: 'gym',
                 // PDF export
@@ -5744,6 +6093,8 @@
                 del_confirm_msg: 'Alle deine Daten werden dauerhaft gelöscht: Profil, Dokumente, Videos, Trainingslog, Ziele und Feedback. Nicht rückgängig zu machen.',
                 del_working: 'Konto wird gelöscht...', del_done: 'Konto gelöscht. Auf Wiedersehen!', del_err: 'Löschen fehlgeschlagen — Admin kontaktieren', del_popup_closed: 'Das Verifizierungsfenster wurde geschlossen',
                 cn_err: 'Aktion fehlgeschlagen, bitte erneut versuchen', cn_err_perm: 'Keine Berechtigung — die aktualisierten Firestore-Regeln müssen veröffentlicht werden', cn_err_load: 'Laden fehlgeschlagen — Seite aktualisieren',
+                ci_title: 'Willkommen, Coach!', ci_lead: 'Alles findest du im Seitenmenü (am Handy: der ☰-Button oben):', ci_new: 'Neu', ci_cal_desc: 'Alle Wettkampfanmeldungen der Athleten im Kalender – wer, für welchen Wettkampf und wann.', ci_manage_desc: 'Volle Karte pro Athlet, Feedback, Trainingsplan und PDF-Export.', ci_notif_desc: 'Neue Wettkampfanmeldungen, Profiländerungen und Uploads.', ci_go: 'Wettkampfkalender öffnen', ci_later: 'Verstanden, danke',
+                cc_title: 'Wettkampfkalender', cc_desc: 'Alle Wettkampfanmeldungen der Athleten nach Datum. Tippe auf einen Tag, um zu sehen, wer angemeldet ist, und auf einen Athleten, um seine Karte zu öffnen.', cc_today: 'Heute', cc_loading: 'Anmeldungen werden geladen...', cc_load_err: 'Fehler beim Laden:', cc_athletes: 'Athleten angemeldet', cc_athlete_one: 'Athlet angemeldet', cc_sum_comps: 'kommende Wettkämpfe', cc_sum_regs: 'Anmeldungen', cc_sum_people: 'Athleten', cc_show_all: 'Alle kommenden zeigen', cc_empty: 'Keine kommenden Wettkämpfe', cc_empty_hint: 'Sobald sich ein Athlet anmeldet, erscheint der Wettkampf hier und im Kalender', cc_home_hint: 'Wer für welchen Wettkampf angemeldet ist, im Monatskalender',
                 cn_t_profile: 'hat Profildaten aktualisiert', cn_t_competition: 'hat sich für einen Wettkampf angemeldet', cn_t_document: 'hat ein Dokument hochgeladen', cn_t_video: 'hat ein Video hochgeladen',
                 cn_f_nameHe: 'Hebräischer Name', cn_f_nameEn: 'Englischer Name', cn_f_weight: 'Gewicht', cn_f_height: 'Größe', cn_f_category: 'Kategorie', cn_f_gym: 'Verein',
                 // PDF export
@@ -5961,6 +6312,7 @@
                 else if (onclick.includes("'strength'")) btn.innerHTML = `<i class="fas fa-dumbbell"></i> ${L(t.nav_strength)}`;
                 else if (onclick.includes("'feedback'")) { const unread = (userData && userData.coachFeedback) ? userData.coachFeedback.filter(f => !f.ack).length : 0; btn.innerHTML = `<i class="fas fa-comments"></i> ${L(t.nav_feedback)} <span id="feedbackBadge" class="fb-badge" style="display:${unread ? '' : 'none'};">${unread}</span>`; }
                 else if (onclick.includes("'competitions'")) btn.innerHTML = `<i class="fas fa-medal"></i> ${L(t.dash_competitions)}`;
+                else if (onclick.includes("'compcal'")) btn.innerHTML = `<i class="fas fa-calendar-days"></i> ${L(t.cc_title || 'לוח תחרויות')}`;
                 else if (onclick.includes("'coach'")) btn.innerHTML = isAdmin ? `<i class="fas fa-crown"></i> ${L(t.dash_manage_admin)}` : `<i class="fas fa-users-cog"></i> ${L(t.dash_manage)}`;
                 else if (onclick.includes("'notifications'")) { const n = (typeof coachInboxUnreadCount === 'function') ? coachInboxUnreadCount() : 0; btn.innerHTML = `<i class="fas fa-bell"></i> ${L(t.nav_notifications)} <span id="coachNotifBadge" class="fb-badge" style="display:${n ? '' : 'none'};">${n}</span>`; }
             });
